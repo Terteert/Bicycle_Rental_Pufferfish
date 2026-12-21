@@ -1,0 +1,61 @@
+@baseUrl = http://localhost:3000
+
+### 1. Ольга — 201, id 1, totalPrice 405
+POST {{baseUrl}}/rentals
+Content-Type: application/json
+
+{"customerName":"Ольга","bikeId":1,"hourCount":3,"isWeekend":false,"needsHelmet":false}
+
+### 2. Повторная заявка — 409, «Велосипед уже занят»
+POST {{baseUrl}}/rentals
+Content-Type: application/json
+
+{"customerName":"Ольга","bikeId":1,"hourCount":3,"isWeekend":false,"needsHelmet":false}
+
+### 3. Денис — 201, id 2, totalPrice 1150. Присланная цена игнорируется.
+POST {{baseUrl}}/rentals
+Content-Type: application/json
+
+{"customerName":"Денис","bikeId":3,"hourCount":5,"isWeekend":true,"needsHelmet":true,"totalPrice":1}
+
+### 4. Пустое имя — 400, «Укажите имя клиента»
+POST {{baseUrl}}/rentals
+Content-Type: application/json
+
+{"customerName":"","bikeId":1,"hourCount":3,"isWeekend":false,"needsHelmet":false}
+
+### 5. Строка вместо числа — 400, «Число часов: целое от 1 до 8»
+POST {{baseUrl}}/rentals
+Content-Type: application/json
+
+{"customerName":"Ольга","bikeId":1,"hourCount":"3","isWeekend":false,"needsHelmet":false}
+
+### 6. Неизвестный велосипед — 400, «Нет такого велосипеда»
+POST {{baseUrl}}/rentals
+Content-Type: application/json
+
+{"customerName":"Ольга","bikeId":99,"hourCount":3,"isWeekend":false,"needsHelmet":false}
+
+### 7. Фильтр — 200, велосипеды 3 и 4
+GET {{baseUrl}}/bikes?type=mountain
+
+### 8. Все заявки — 200. Перезапустите сервер и выполните этот GET ещё раз.
+GET {{baseUrl}}/rentals
+
+### 9. Неизвестный адрес — 404, «Маршрут не найден»
+GET {{baseUrl}}/unknown
+
+### Главная страница — 200
+GET {{baseUrl}}/
+
+### Справочник — 200, работает также в HTTP-версии
+GET {{baseUrl}}/bikes
+
+### Один велосипед — 200 (Express)
+GET {{baseUrl}}/bikes/1
+
+### Неизвестный велосипед — 404 (Express)
+GET {{baseUrl}}/bikes/99
+
+### Неподдерживаемый метод — 405, работает также в HTTP-версии
+POST {{baseUrl}}/bikes
