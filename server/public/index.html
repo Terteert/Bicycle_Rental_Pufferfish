@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Прокат велосипедов «Педаль»</title>
+  <style>
+    body { max-width: 960px; margin: 40px auto; padding: 0 20px; font-family: Arial, sans-serif; line-height: 1.6; color: #202a30; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ccd5d9; padding: 10px; text-align: left; }
+    th { background: #edf5f0; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <h1>Прокат велосипедов «Педаль»</h1>
+  <p>Сервис хранит заявки на прокат, проверяет доступность выбранного велосипеда и рассчитывает стоимость.</p>
+  <p>Прокат от 1 до 8 целых часов. За 2–3 часа скидка 10%, от 4 часов — 20%. После скидки добавляются 100 ₽ за выходной и 50 ₽ за шлем.</p>
+  <h2>Маршруты API</h2>
+  <table>
+    <thead><tr><th>Метод</th><th>Адрес</th><th>Назначение</th></tr></thead>
+    <tbody>
+      <tr><td>GET</td><td><code>/</code></td><td>Описание сервиса</td></tr>
+      <tr><td>GET</td><td><code>/bikes?type=mountain</code></td><td>Справочник велосипедов, фильтр типа необязателен</td></tr>
+      <tr><td>GET</td><td><code>/bikes/:id</code></td><td>Один велосипед</td></tr>
+      <tr><td>POST</td><td><code>/rentals</code></td><td>Создать заявку</td></tr>
+      <tr><td>GET</td><td><code>/rentals</code></td><td>Все сохранённые заявки</td></tr>
+    </tbody>
+  </table>
+  <p>Запросы для проверки находятся в <code>server/requests.http</code>.</p>
+</body>
+</html>
