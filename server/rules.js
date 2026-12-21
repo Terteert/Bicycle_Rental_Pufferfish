@@ -1,5 +1,9 @@
 const bikes = require('./bikes');
 
+function isBikeFree(bike, rentals) {
+  return bike.isFree && !rentals.some((rental) => rental.bikeId === bike.id);
+}
+
 // Порядок проверок совпадает с заданием преподавателя.
 function validateRental(data, rentals) {
   if (typeof data.customerName !== 'string' || data.customerName.trim().length < 2) {
@@ -12,11 +16,17 @@ function validateRental(data, rentals) {
   if (!bike) {
     return { status: 400, message: 'Нет такого велосипеда' };
   }
-  if (!bike.isFree || rentals.some((rental) => rental.bikeId === bike.id)) {
+  if (!isBikeFree(bike, rentals)) {
     return { status: 409, message: 'Велосипед уже занят' };
   }
   if (typeof data.isWeekend !== 'boolean' || typeof data.needsHelmet !== 'boolean') {
     return { status: 400, message: 'isWeekend и needsHelmet должны быть true или false' };
+  }
+  if (data.phone !== undefined && (typeof data.phone !== 'string' || !/^\+?\d{10,12}$/.test(data.phone))) {
+    return { status: 400, message: 'Укажите телефон из 10–12 цифр с необязательным + в начале' };
+  }
+  if (data.comment !== undefined && typeof data.comment !== 'string') {
+    return { status: 400, message: 'Комментарий должен быть строкой' };
   }
   return null;
 }
@@ -34,4 +44,4 @@ function calculateTotal(pricePerHour, hourCount, isWeekend, needsHelmet) {
   return Math.round(total * 100) / 100;
 }
 
-module.exports = { validateRental, calculateTotal };
+module.exports = { isBikeFree, validateRental, calculateTotal };

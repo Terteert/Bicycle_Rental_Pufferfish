@@ -3,7 +3,7 @@ require('dotenv').config({ path: path.join(__dirname, '.env') });
 const express = require('express');
 const bikes = require('./bikes');
 const { loadRentals, saveRentals } = require('./storage');
-const { validateRental, calculateTotal } = require('./rules');
+const { isBikeFree, validateRental, calculateTotal } = require('./rules');
 const server = express();
 const port = process.env.PORT || 3000;
 
@@ -13,23 +13,42 @@ server.use((request, response, next) => {
 });
 server.use(express.json());
 
+// Даём локальному сайту, открытому через Live Server, доступ к API.
+server.use(['/bikes', '/rentals'], (request, response, next) => {
+  const origin = request.headers.origin;
+  if (origin && (origin === 'null' || /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(origin))) {
+    response.set('Access-Control-Allow-Origin', origin);
+    response.vary('Origin');
+    response.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    response.set('Access-Control-Allow-Headers', 'Content-Type');
+    if (request.method === 'OPTIONS') return response.sendStatus(204);
+  }
+  next();
+});
+
 server.get('/', (request, response) => {
   response.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 server.use('/site', express.static(path.join(__dirname, '..', 'client')));
 
 server.get('/bikes', (request, response) => {
+  const rentals = loadRentals();
   let result = bikes;
   if (request.query.type !== undefined) {
     result = bikes.filter((bike) => bike.type === request.query.type);
   }
-  response.status(200).json(result);
+  response.set('Cache-Control', 'no-store');
+  response.status(200).json(result.map((bike) => ({
+    ...bike,
+    isAvailable: isBikeFree(bike, rentals)
+  })));
 });
 
 server.get('/bikes/:id', (request, response) => {
   const bike = bikes.find((item) => item.id === Number(request.params.id));
   if (!bike) return response.status(404).json({ message: 'Нет такого велосипеда' });
-  response.status(200).json(bike);
+  response.set('Cache-Control', 'no-store');
+  response.status(200).json({ ...bike, isAvailable: isBikeFree(bike, loadRentals()) });
 });
 
 server.get('/rentals', (request, response) => {
@@ -55,6 +74,8 @@ server.post('/rentals', (request, response) => {
     needsHelmet: data.needsHelmet,
     totalPrice: calculateTotal(bike.pricePerHour, data.hourCount, data.isWeekend, data.needsHelmet)
   };
+  if (data.phone !== undefined) rental.phone = data.phone;
+  if (data.comment !== undefined) rental.comment = data.comment;
   rentals.push(rental);
   // Сохраняем до ответа клиенту. Синхронный код выполняется без пауз.
   saveRentals(rentals);

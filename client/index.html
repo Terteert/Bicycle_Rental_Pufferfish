@@ -26,52 +26,52 @@
             <h2>Велосипеды</h2>
             <div class="bikes-grid">
                 
-                <article class="bike-card">
+                <article class="bike-card" data-bike-id="1">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_cn2i4ebswbkhqHcaawed1qnVTLfWa1WEOw-U5KUkdaSBHFjO-PwTtNgd&s=10" alt="Городской велосипед Classic">
                     <h3>Городской Classic</h3>
                     <p>Тип: городской</p>
                     <p>Цена: <strong>150 ₽/час</strong></p>
-                    <p class="status status-free">Сейчас: свободен</p>
+                    <p class="status" hidden></p>
                 </article>
 
-                <article class="bike-card">
+                <article class="bike-card" data-bike-id="2">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_O0ombG1PmmUiLJj9iu29rH_GWE8XP7DwWLfRzBS7sK0wDfPsNq_912UK&s=10" alt="Городской велосипед Comfort">
                     <h3>Городской Comfort</h3>
                     <p>Тип: городской</p>
                     <p>Цена: <strong>200 ₽/час</strong></p>
-                    <p class="status status-busy">Сейчас: занят</p>
+                    <p class="status" hidden></p>
                 </article>
 
-                <article class="bike-card hit">
+                <article class="bike-card hit" data-bike-id="3">
                     <img src="https://avatars.mds.yandex.net/get-mpic/19754636/2a0000019cec52199f0b1c60ecd503971d03/orig" alt="Горный велосипед Trail">
                     <h3>Горный Trail (хит проката)</h3>
                     <p>Тип: горный</p>
                     <p>Цена: <strong>250 ₽/час</strong></p>
-                    <p class="status status-free">Сейчас: свободен</p>
+                    <p class="status" hidden></p>
                 </article>
 
-                <article class="bike-card">
+                <article class="bike-card" data-bike-id="4">
                     <img src="https://cdn.insales-shop.ru/images/products/1/2576/805382672/PREDATOR_%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0_1.png" alt="Горный велосипед Pro">
                     <h3>Горный Pro</h3>
                     <p>Тип: горный</p>
                     <p>Цена: <strong>350 ₽/час</strong></p>
-                    <p class="status status-free">Сейчас: свободен</p>
+                    <p class="status" hidden></p>
                 </article>
 
-                <article class="bike-card">
+                <article class="bike-card" data-bike-id="5">
                     <img src="https://ir.ozone.ru/s3/multimedia-1-x/c400/8218338081.jpg" alt="Детский велосипед Junior">
                     <h3>Детский Junior</h3>
                     <p>Тип: детский</p>
                     <p>Цена: <strong>100 ₽/час</strong></p>
-                    <p class="status status-busy">Сейчас: занят</p>
+                    <p class="status" hidden></p>
                 </article>
 
-                <article class="bike-card">
+                <article class="bike-card" data-bike-id="6">
                     <img src="https://basket-15.wbbasket.ru/vol2194/part219477/219477862/images/c516x688/1.webp?picsUpdate=0" alt="Детский велосипед Mini">
                     <h3>Детский Mini</h3>
                     <p>Тип: детский</p>
                     <p>Цена: <strong>80 ₽/час</strong></p>
-                    <p class="status status-free">Сейчас: свободен</p>
+                    <p class="status" hidden></p>
                 </article>
 
             </div>
@@ -89,7 +89,8 @@
 
         <section id="booking">
             <h2>Заявка на прокат</h2>
-            <form action="#" method="POST">
+            <form id="rental-form" action="/rentals" method="POST">
+                <fieldset id="rental-fields" disabled>
                 
                 <div class="form-group">
                     <label id="label-name" for="client-name">Имя клиента:</label>
@@ -104,15 +105,22 @@
                 <div class="form-group">
                     <label id="label-type" for="bike-type">Тип велосипеда:</label>
                     <select id="bike-type" name="bike_type">
-                        <option value="городской">городской</option>
-                        <option value="горный">горный</option>
-                        <option value="детский">детский</option>
+                        <option value="city">городской</option>
+                        <option value="mountain">горный</option>
+                        <option value="kids">детский</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bike-id">Свободный велосипед:</label>
+                    <select id="bike-id" name="bikeId" required>
+                        <option value="">Загружаем велосипеды…</option>
                     </select>
                 </div>
 
                 <div class="form-group">
                     <label id="label-hours" for="rent-hours">Количество часов:</label>
-                    <input type="number" id="rent-hours" name="rent_hours" required min="1" max="8">
+                    <input type="number" id="rent-hours" name="rent_hours" required min="1" max="8" step="1">
                 </div>
 
                 <div class="form-group">
@@ -137,7 +145,9 @@
                 </div>
 
                 <button type="submit">Отправить заявку</button>
-
+                </fieldset>
+                <p id="rental-message" role="status"></p>
+                <noscript>Для отправки заявки включите JavaScript в браузере.</noscript>
             </form>
         </section>
 
