@@ -1,0 +1,198 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #fdf2f5;
+  color: #333333;
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+}
+
+header {
+  background-color: #ad1457;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 15px 0;
+  font-size: 30px;
+  cursor: pointer; /* Меняет курсор на руку при наведении */
+}
+
+header h1:hover {
+  color: deeppink; /* Меняет цвет текста при наведении */
+  text-decoration: underline; /* Добавляет подчеркивание */
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+nav li {
+  display: inline-block;
+  margin: 5px 8px;
+}
+
+nav a {
+  display: inline-block; /* Позволяет задать отступы и увеличивает область клика */
+  color: white;
+  text-decoration: none;
+  font-size: 18px; /* Увеличили размер текста */
+  font-weight: bold;
+  padding: 10px 20px; /* Большая область для клика вокруг текста */
+  border: 2px solid white; /* Белая рамка */
+  border-radius: 6px; /* Скругление углов */
+}
+
+nav a:hover {
+  background-color: white;
+  color: #ad1457;
+}
+
+main {
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+section {
+  margin-bottom: 40px;
+}
+
+h2 {
+  color: #ad1457;
+  border-bottom: 2px solid #ad1457;
+  padding-bottom: 5px;
+  margin-bottom: 20px;
+}
+
+.bikes-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.bike-card {
+  background-color: white;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  padding: 15px;
+  width: 280px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.bike-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.bike-card h3 {
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+.bike-card p {
+  margin: 5px 0;
+}
+
+.hit {
+  border: 2px solid orange;
+  background-color: #fffdf5;
+}
+
+.status {
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.status-free {
+  color: green;
+}
+
+.status-busy {
+  color: red;
+}
+
+#rates ul {
+  background-color: white;
+  padding: 20px 20px 20px 40px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+}
+
+#rates li {
+  margin-bottom: 8px;
+}
+
+form {
+  background-color: white;
+  padding: 20px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  max-width: 500px;
+  margin: 0 auto; /* Выравнивает блок по центру */
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label,
+#label-day {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+.radio-group label,
+.checkbox-group label {
+  display: inline-block;
+  font-weight: normal;
+  margin-right: 15px;
+}
+
+button[type="submit"] {
+  background-color: #ad1457;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-size: 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100%;
+}
+
+button[type="submit"]:hover {
+  background-color: #880e4f;
+}
+
+footer {
+  background-color: #333333;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+footer p {
+  margin: 5px 0;
+}
