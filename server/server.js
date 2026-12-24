@@ -5,7 +5,7 @@ const bikes = require('./bikes');
 const { loadRentals, saveRentals } = require('./storage');
 const { validateRental, calculateTotal } = require('./rules');
 const server = express();
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 3001;
 
 server.use((request, response, next) => {
   console.log(request.method, request.url);
